@@ -1,0 +1,99 @@
+{
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "close": "Fechar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "finish": "Concluir",
+    "loading": "Carregando...",
+    "none": "Nenhum",
+    "success": "Sucesso",
+    "error": "Erro"
+  },
+  "settings": {
+    "title": "Configurações",
+    "theme": "Tema",
+    "language": "Idioma",
+    "github": "GitHub",
+    "appearance": "Aparência",
+    "general": "Geral",
+    "llm": {
+      "title": "Providers LLM",
+      "description": "Configure suas chaves de API para os provedores de IA. Pelo menos um provider é necessário para usar a análise automática.",
+      "defaultProvider": "Provider Padrão",
+      "selectProvider": "Selecione um provider",
+      "configured": "Configurado",
+      "notConfigured": "Não configurado",
+      "apiKeyPlaceholder": "Cole sua API key aqui",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "test": "Testar",
+      "providers": {
+        "claude": "Claude (Anthropic)",
+        "openai": "OpenAI (GPT)",
+        "gemini": "Google Gemini",
+        "deepseek": "Deepseek"
+      }
+    },
+    "profiles": {
+      "title": "Perfis de Review",
+      "subtitle": "Crie perfis customizados de revisor com IA com instruções e comportamentos específicos",
+      "newProfile": "Novo Perfil",
+      "createProfile": "Criar Perfil",
+      "editProfile": "Editar Perfil",
+      "deleteProfile": "Excluir Perfil",
+      "lastModified": "Última modificação",
+      "daysAgo": "atrás",
+      "isDefault": "Padrão",
+      "useTemplate": "Usar Template",
+      "profileName": "Nome do Perfil",
+      "profileNamePlaceholder": "Ex: Frontend Reviewer, Security Expert...",
+      "icon": "Ícone",
+      "reviewInstructions": "Instruções de Review",
+      "reviewInstructionsPlaceholder": "Descreva como a IA deve revisar código para este perfil. Seja específico sobre o que focar, quais padrões seguir, e que tipo de feedback fornecer.\n\nExemplo: Foque em boas práticas React, arquitetura de componentes, padrões de acessibilidade (WCAG), design responsivo, e otimização de CSS. Verifique o gerenciamento de estado e uso de hooks...",
+      "reviewInstructionsHelper": "Forneça instruções detalhadas para o revisor de IA. Quanto mais específico, melhores os resultados.",
+      "tags": "Tags",
+      "tagsOptional": "Tags (Opcional)",
+      "tagsPlaceholder": "React, CSS, A11y (separadas por vírgula)",
+      "tagsHelper": "Adicione tags para ajudar a categorizar este perfil",
+      "saveProfile": "Salvar Perfil",
+      "createSuccess": "Perfil criado com sucesso!",
+      "updateSuccess": "Perfil atualizado com sucesso!",
+      "deleteSuccess": "Perfil excluído com sucesso!",
+      "emptyState": {
+        "title": "Nenhum perfil criado ainda",
+        "description": "Crie seu primeiro perfil para começar a usar a análise com IA",
+        "action": "Criar Primeiro Perfil"
+      },
+      "templates": {
+        "title": "Templates"
+      },
+      "validation": {
+        "nameRequired": "Nome é obrigatório",
+        "nameMin": "Nome deve ter no mínimo 3 caracteres",
+        "nameMax": "Nome deve ter no máximo 50 caracteres",
+        "iconRequired": "Selecione um ícone",
+        "promptRequired": "Instruções de review são obrigatórias",
+        "promptMin": "Instruções devem ter no mínimo 20 caracteres",
+        "promptMax": "Instruções devem ter no máximo 2000 caracteres",
+        "tagMin": "Cada tag deve ter no mínimo 2 caracteres",
+        "tagMax": "Cada tag deve ter no máximo 20 caracteres"
+      },
+      "confirm": {
+        "delete": "Tem certeza que deseja excluir este perfil?",
+        "deleteWarning": "Esta ação não pode ser desfeita."
+      }
+    }
+  },
+  "theme": {
+    "light": "Claro",
+    "dark": "Escuro"
+  },
+  "language": {
+    "pt": "Português (Brasil)",
+    "en": "English"
+  }
+}
