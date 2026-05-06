@@ -12,3 +12,11 @@ count.txt
 .vinxi
 todos.json
 .product
+
+# SQLite database (dev)
+lintsy.db
+lintsy.db-shm
+lintsy.db-wal
+
+# Claude Code local config
+.claude/

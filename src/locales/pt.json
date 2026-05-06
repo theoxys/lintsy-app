@@ -1,4 +1,122 @@
 {
+  "home": {
+    "loadPR": "Carregar PR",
+    "urlPlaceholder": "Cole a URL do Pull Request aqui...",
+    "recentPRs": "PRs Recentes para Revisar",
+    "noPRs": "Nenhum pull request",
+    "noPRsHint": "PRs onde você é revisor aparecerão aqui",
+    "reviewStatus": {
+      "approved": "APROVADO",
+      "changesRequested": "ALTERAÇÕES SOLICITADAS",
+      "reviewRequired": "REVIEW NECESSÁRIO",
+      "commented": "COMENTADO"
+    }
+  },
+  "main": {
+    "sidebar": {
+      "title": "Pull Requests",
+      "prsToReview": "PRs para revisar",
+      "urlPlaceholder": "Cole a URL do PR...",
+      "refresh": "Atualizar",
+      "noPRs": "Nenhum pull request",
+      "noPRsHint": "PRs onde você é revisor aparecerão aqui",
+      "lines": "linhas"
+    },
+    "emptyState": {
+      "title": "Selecione um Pull Request",
+      "description": "Escolha um PR da barra lateral ou cole uma URL para começar a revisar",
+      "hint1": "PRs onde você é revisor aparecem automaticamente",
+      "hint2": "Você também pode colar qualquer URL de PR que tenha acesso"
+    },
+    "navbar": {
+      "files": "arquivos",
+      "analyzeWithAI": "Analisar com IA",
+      "analyzing": "Analisando...",
+      "submitReview": "Enviar Review"
+    },
+    "submitReview": {
+      "title": "Enviar Review",
+      "description": "Escolha como você quer finalizar este review",
+      "event": {
+        "approve": "Aprovar",
+        "approveDescription": "Enviar feedback e aprovar o merge dessas alterações",
+        "requestChanges": "Solicitar Alterações",
+        "requestChangesDescription": "Enviar feedback que deve ser resolvido antes do merge",
+        "comment": "Comentar",
+        "commentDescription": "Enviar feedback geral sem aprovação explícita"
+      },
+      "body": "Resumo do review (opcional)",
+      "bodyPlaceholder": "Deixe um comentário sobre este pull request...",
+      "pendingComments": "{{count}} comentário(s) pendente(s) serão incluídos",
+      "noPendingComments": "Nenhum comentário pendente para incluir",
+      "cancel": "Cancelar",
+      "submit": "Enviar Review",
+      "submitting": "Enviando...",
+      "success": "Review enviado com sucesso!",
+      "error": "Falha ao enviar review. Tente novamente."
+    },
+    "prLoaded": "Pull request carregado com sucesso",
+    "analysisComplete": "Análise de IA concluída. {{count}} comentários gerados.",
+    "noCommentsGenerated": "Análise de IA concluída. Nenhum comentário foi gerado.",
+    "errors": {
+      "invalidUrl": "URL do GitHub inválida",
+      "prNotFound": "Pull request não encontrado",
+      "networkError": "Erro de rede. Verifique sua conexão.",
+      "rateLimited": "Limite de requisições da API do GitHub excedido. Tente novamente mais tarde.",
+      "unauthorized": "Token inválido ou permissões insuficientes"
+    }
+  },
+  "errors": {
+    "noLLMProvider": "Nenhum provedor de LLM configurado. Configure uma chave de API nas configurações.",
+    "noReviewProfile": "Nenhum perfil de review encontrado. Crie um nas configurações.",
+    "noFilesToAnalyze": "Nenhum arquivo com alterações para analisar.",
+    "analysisError": "Erro ao analisar PR: {{error}}"
+  },
+  "sidebar": {
+    "lines": "linhas",
+    "reviewStatus": {
+      "approved": "Aprovado",
+      "changesRequested": "Alterações solicitadas",
+      "reviewRequired": "Review required",
+      "commented": "Comentado"
+    }
+  },
+  "diff": {
+    "categories": {
+      "bug": "Bug",
+      "suggestion": "Sugestão",
+      "nitpick": "Nitpick",
+      "security": "Segurança",
+      "performance": "Performance"
+    },
+    "status": {
+      "pending": "Pendente",
+      "sent": "Enviado",
+      "discarded": "Descartado"
+    },
+    "actions": {
+      "edit": "Editar",
+      "regenerate": "Regenerar",
+      "regenerating": "Regenerando...",
+      "discard": "Descartar",
+      "placeComment": "Enviar Comentário",
+      "placing": "Enviando...",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "undo": "Desfazer"
+    },
+    "edited": "(editado)",
+    "confirmDiscard": {
+      "title": "Descartar comentário?",
+      "description": "Este comentário será marcado como descartado. Você pode desfazer esta ação depois."
+    },
+    "commentPlaced": "Comentário enviado para o GitHub",
+    "commentRegenerated": "Comentário regenerado",
+    "errors": {
+      "noPatch": "Não foi possível encontrar o patch para este arquivo",
+      "placeFailed": "Falha ao enviar comentário: {{error}}"
+    }
+  },
   "common": {
     "save": "Salvar",
     "cancel": "Cancelar",
@@ -31,6 +149,8 @@
       "show": "Mostrar",
       "hide": "Ocultar",
       "test": "Testar",
+      "keySaved": "Chave do {{provider}} salva com sucesso!",
+      "keySaveError": "Erro ao salvar chave de API",
       "providers": {
         "claude": "Claude (Anthropic)",
         "openai": "OpenAI (GPT)",
@@ -88,6 +208,46 @@
       }
     }
   },
+  "onboarding": {
+    "step1": {
+      "title": "Bem-vindo ao Lintsy",
+      "subtitle": "Configure suas preferências iniciais",
+      "language": "Idioma",
+      "theme": "Tema"
+    },
+    "step2": {
+      "title": "Conecte sua conta GitHub",
+      "subtitle": "Precisamos de um Personal Access Token para acessar seus PRs",
+      "tokenLabel": "GitHub Personal Access Token",
+      "tokenPlaceholder": "ghp_...",
+      "validate": "Validar",
+      "howToGenerate": "Como gerar um token?",
+      "success": "Token validado com sucesso!",
+      "error": "Token inválido ou sem permissões"
+    },
+    "step3": {
+      "title": "Configure seus Provedores de IA",
+      "subtitle": "Adicione pelo menos uma chave de API",
+      "atLeastOne": "Pelo menos um provedor é obrigatório",
+      "defaultProvider": "Provedor Padrão",
+      "selectDefault": "Selecione o provedor padrão"
+    },
+    "step4": {
+      "title": "Crie seu primeiro perfil de review",
+      "subtitle": "Defina como a IA deve revisar seus PRs",
+      "profileName": "Nome do Perfil",
+      "profileNamePlaceholder": "Ex: General, Security, Performance",
+      "prompt": "Instruções de Review",
+      "promptPlaceholder": "Descreva como a IA deve revisar código...",
+      "promptHelper": "Quanto mais específico, melhores os resultados",
+      "useTemplate": "Usar Template"
+    },
+    "buttons": {
+      "back": "Voltar",
+      "next": "Próximo",
+      "finish": "Concluir Setup"
+    }
+  },
   "theme": {
     "light": "Claro",
     "dark": "Escuro"
@@ -95,5 +255,13 @@
   "language": {
     "pt": "Português (Brasil)",
     "en": "English"
+  },
+  "loading": {
+    "analyzing": "Analisando código...",
+    "loadingPRs": "Carregando pull requests...",
+    "loadingFiles": "Carregando arquivos...",
+    "preparingAnalysis": "Preparando análise...",
+    "processingResults": "Processando resultados...",
+    "submitting": "Enviando..."
   }
 }

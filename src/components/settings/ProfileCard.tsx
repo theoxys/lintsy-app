@@ -1,22 +1,22 @@
-import { 
-  Bug, 
-  Code, 
-  Database, 
-  DeviceMobile, 
-  Lightning, 
-  Palette, 
-  PencilSimple, 
-  Shield, 
-  Stack, 
-  Trash 
+import {
+  Bug,
+  Code,
+  Database,
+  DeviceMobile,
+  Lightning,
+  Palette,
+  PencilSimple,
+  Shield,
+  Stack,
+  Trash,
 } from '@phosphor-icons/react'
-import { useTranslation } from 'react-i18next'
 import { formatDistanceToNow } from 'date-fns'
 import { enUS, ptBR } from 'date-fns/locale'
-import type { ProfileIcon, ReviewProfile } from '@/types/review-profile'
+import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import type { ProfileIcon, ReviewProfile } from '@/types/review-profile'
 
 interface ProfileCardProps {
   profile: ReviewProfile
@@ -94,19 +94,12 @@ export function ProfileCard({ profile, onEdit, onDelete }: ProfileCardProps) {
                 )}
               </div>
               {profile.updatedAt && (
-                <CardDescription className="text-xs mt-1">
-                  {getRelativeTime()}
-                </CardDescription>
+                <CardDescription className="text-xs mt-1">{getRelativeTime()}</CardDescription>
               )}
             </div>
           </div>
           <div className="flex gap-1">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8"
-              onClick={onEdit}
-            >
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onEdit}>
               <PencilSimple size={18} />
               <span className="sr-only">{t('settings.profiles.editProfile')}</span>
             </Button>
@@ -124,9 +117,7 @@ export function ProfileCard({ profile, onEdit, onDelete }: ProfileCardProps) {
         </div>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground mb-3 whitespace-pre-wrap">
-          {profile.prompt}
-        </p>
+        <p className="text-sm text-muted-foreground mb-3 whitespace-pre-wrap">{profile.prompt}</p>
         {profile.tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {profile.tags.map((tag) => (

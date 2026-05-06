@@ -1,3 +1,4 @@
+pub mod ai_comments;
 pub mod database;
 pub mod github;
 pub mod llm;

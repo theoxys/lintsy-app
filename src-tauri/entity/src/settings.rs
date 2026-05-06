@@ -11,6 +11,9 @@ pub struct Model {
     pub github_pat: Option<String>,
     pub selected_llm_provider: Option<String>,
     pub onboarding_completed: i32,
+    pub github_username: Option<String>,
+    pub github_avatar_url: Option<String>,
+    pub github_display_name: Option<String>,
     pub created_at: Option<String>,
     pub updated_at: Option<String>,
 }

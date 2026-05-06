@@ -1,13 +1,7 @@
+import { FileText, Plus } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FileText, Plus } from '@phosphor-icons/react'
 import { toast } from 'sonner'
-import { ProfileCard } from './ProfileCard'
-import { ProfileFormDialog } from './ProfileFormDialog'
-import type { ReviewProfile } from '@/types/review-profile'
-import { Button } from '@/components/ui/button'
-import { useReviewProfilesStore } from '@/stores/reviewProfilesStore'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,6 +12,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { useReviewProfilesStore } from '@/stores/reviewProfilesStore'
+import type { CreateReviewProfileInput, ReviewProfile } from '@/types/review-profile'
+import { ProfileCard } from './ProfileCard'
+import { ProfileFormDialog } from './ProfileFormDialog'
 
 export function ReviewProfilesSection() {
   const { t } = useTranslation()
@@ -71,7 +71,7 @@ export function ReviewProfilesSection() {
     }
   }
 
-  const handleSubmit = async (data: any) => {
+  const handleSubmit = async (data: CreateReviewProfileInput) => {
     try {
       if (selectedProfile) {
         await updateProfile(selectedProfile.id, data)
@@ -95,17 +95,10 @@ export function ReviewProfilesSection() {
         {/* Header */}
         <div className="flex items-start justify-between">
           <div className="space-y-1">
-            <h2 className="text-3xl font-bold tracking-tight">
-              {t('settings.profiles.title')}
-            </h2>
-            <p className="text-muted-foreground">
-              {t('settings.profiles.subtitle')}
-            </p>
+            <h2 className="text-3xl font-bold tracking-tight">{t('settings.profiles.title')}</h2>
+            <p className="text-muted-foreground">{t('settings.profiles.subtitle')}</p>
           </div>
-          <Button 
-            onClick={handleCreateNew}
-            className="bg-orange-600 hover:bg-orange-700"
-          >
+          <Button onClick={handleCreateNew} className="bg-orange-600 hover:bg-orange-700">
             <Plus size={20} className="mr-2" />
             {t('settings.profiles.newProfile')}
           </Button>

@@ -1,9 +1,9 @@
-import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import { devtools } from '@tanstack/devtools-vite'
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite'
 import viteReact from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 import viteTsConfigPaths from 'vite-tsconfig-paths'
-import tailwindcss from '@tailwindcss/vite'
 
 const config = defineConfig({
   plugins: [
@@ -16,7 +16,7 @@ const config = defineConfig({
     tailwindcss(),
     viteReact(),
   ],
-  
+
   // Tauri configuration
   clearScreen: false,
   server: {

@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { APIKeyInput } from './APIKeyInput'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { useLlmKeysStore } from '@/stores/llmKeysStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 import type { LLMProvider } from '@/types/settings'
+import { APIKeyInput } from './APIKeyInput'
 
 const PROVIDERS: { value: LLMProvider; translationKey: string }[] = [
   { value: 'claude', translationKey: 'settings.llm.providers.claude' },
@@ -18,9 +25,11 @@ export function LLMSection() {
   const { t } = useTranslation()
   const { keys, isLoading, loadKeys, saveKey, deleteKey } = useLlmKeysStore()
   const { settings, setLLMProvider } = useSettingsStore()
-  
+
+  console.log('keys', keys)
+
   // Local state for API key inputs
-  const [apiKeyValues, setApiKeyValues] = useState<Record<LLMProvider, string>>({
+  const [apiKeyInputs, setApiKeyInputs] = useState<Record<LLMProvider, string>>({
     claude: '',
     openai: '',
     gemini: '',
@@ -32,34 +41,56 @@ export function LLMSection() {
     loadKeys()
   }, [loadKeys])
 
-  // Update local values when keys are loaded
+  // Populate inputs with masked keys when loaded
   useEffect(() => {
-    const newValues: Record<LLMProvider, string> = {
-      claude: '',
-      openai: '',
-      gemini: '',
-      deepseek: '',
+    if (keys.length > 0) {
+      setApiKeyInputs((prev) => {
+        const newInputs = { ...prev }
+        for (const key of keys) {
+          if (key.isConfigured && key.apiKeyMasked) {
+            newInputs[key.provider] = key.apiKeyMasked
+          }
+        }
+        console.log('newInputs', newInputs)
+        return newInputs
+      })
     }
-    
-    keys.forEach((key) => {
-      newValues[key.provider as LLMProvider] = key.apiKeyMasked
-    })
-    
-    setApiKeyValues(newValues)
   }, [keys])
 
   const isProviderConfigured = (provider: LLMProvider): boolean => {
     return keys.some((k) => k.provider === provider && k.isConfigured)
   }
 
+  const handleChange = (provider: LLMProvider, value: string) => {
+    setApiKeyInputs((prev) => ({ ...prev, [provider]: value }))
+  }
+
   const handleSaveKey = async (provider: LLMProvider) => {
-    const value = apiKeyValues[provider]
-    if (!value.trim()) return
-    await saveKey(provider, value)
+    const value = apiKeyInputs[provider]
+    if (!value || !value.trim()) return
+
+    try {
+      await saveKey(provider, value)
+      // NÃO limpar o input - manter o valor igual ao GitHub PAT
+      toast.success(
+        t('settings.llm.keySaved', {
+          provider: t(`settings.llm.providers.${provider}`),
+        })
+      )
+    } catch (error) {
+      console.error('Error saving key:', error)
+      toast.error(t('settings.llm.keySaveError'))
+    }
   }
 
   const handleDeleteKey = async (provider: LLMProvider) => {
-    await deleteKey(provider)
+    try {
+      await deleteKey(provider)
+      // Limpar apenas quando deletar
+      setApiKeyInputs((prev) => ({ ...prev, [provider]: '' }))
+    } catch (error) {
+      console.error('Error deleting key:', error)
+    }
   }
 
   const handleProviderChange = (value: string) => {
@@ -82,10 +113,8 @@ export function LLMSection() {
               key={value}
               provider={value}
               label={t(translationKey)}
-              value={apiKeyValues[value]}
-              onChange={(newValue) =>
-                setApiKeyValues((prev) => ({ ...prev, [value]: newValue }))
-              }
+              value={apiKeyInputs[value] || ''}
+              onChange={(newValue) => handleChange(value, newValue)}
               onSave={() => handleSaveKey(value)}
               onDelete={() => handleDeleteKey(value)}
               isConfigured={isProviderConfigured(value)}

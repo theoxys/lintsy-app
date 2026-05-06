@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import { useSettingsStore } from '@/stores/settingsStore'
 
 interface ThemeProviderProps {
@@ -8,11 +8,11 @@ interface ThemeProviderProps {
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const settings = useSettingsStore((state) => state.settings)
   const theme = settings?.theme || 'dark'
-  
+
   useEffect(() => {
     // Apply theme to document
     const root = document.documentElement
-    
+
     if (theme === 'dark') {
       root.classList.add('dark')
       root.classList.remove('light')
@@ -21,6 +21,6 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       root.classList.remove('dark')
     }
   }, [theme])
-  
+
   return <>{children}</>
 }

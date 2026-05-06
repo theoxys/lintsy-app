@@ -1,14 +1,14 @@
-import { create } from 'zustand'
 import { invoke } from '@tauri-apps/api/core'
-import type { LLMProvider } from '@/types/settings'
+import { create } from 'zustand'
 import type { MaskedLLMKey } from '@/types/llm'
+import type { LLMProvider } from '@/types/settings'
 
 interface LlmKeysStore {
   // State
   keys: MaskedLLMKey[]
   isLoading: boolean
   error: string | null
-  
+
   // Actions
   loadKeys: () => Promise<void>
   saveKey: (provider: LLMProvider, apiKey: string) => Promise<void>
@@ -21,7 +21,7 @@ export const useLlmKeysStore = create<LlmKeysStore>((set, get) => ({
   keys: [],
   isLoading: false,
   error: null,
-  
+
   // Load all LLM keys
   loadKeys: async () => {
     set({ isLoading: true, error: null })
@@ -33,7 +33,7 @@ export const useLlmKeysStore = create<LlmKeysStore>((set, get) => ({
       set({ error: String(error), isLoading: false })
     }
   },
-  
+
   // Save or update LLM key
   saveKey: async (provider: LLMProvider, apiKey: string) => {
     set({ isLoading: true, error: null })
@@ -47,7 +47,7 @@ export const useLlmKeysStore = create<LlmKeysStore>((set, get) => ({
       throw error
     }
   },
-  
+
   // Delete LLM key
   deleteKey: async (provider: LLMProvider) => {
     set({ isLoading: true, error: null })
@@ -61,7 +61,7 @@ export const useLlmKeysStore = create<LlmKeysStore>((set, get) => ({
       throw error
     }
   },
-  
+
   // Get configured providers
   getConfiguredProviders: async () => {
     try {

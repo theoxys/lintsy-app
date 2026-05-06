@@ -1,11 +1,11 @@
+import { Check, Eye, EyeSlash, Trash, X } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Eye, EyeSlash, Check, X, Trash } from '@phosphor-icons/react'
-import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { LLMProvider } from '@/types/settings'
 import { useValidateApiKey } from '@/hooks/useValidateApiKey'
+import type { LLMProvider } from '@/types/settings'
 
 interface APIKeyInputProps {
   provider: LLMProvider
@@ -36,7 +36,7 @@ export function APIKeyInput({
   const [localValidation, setLocalValidation] = useState<boolean | null>(null)
 
   const handleValidate = async () => {
-    if (!value.trim()) {
+    if (!value || !value.trim()) {
       setLocalValidation(null)
       return
     }
@@ -69,7 +69,7 @@ export function APIKeyInput({
     }
   }
 
-  const showValidationIcon = localValidation !== null && value.trim()
+  const showValidationIcon = localValidation !== null && value && value.trim()
 
   return (
     <div className="space-y-2">
@@ -91,7 +91,7 @@ export function APIKeyInput({
             id={`${provider}-key`}
             type={showKey ? 'text' : 'password'}
             placeholder={t('settings.llm.apiKeyPlaceholder')}
-            value={value}
+            value={value || ''}
             onChange={(e) => {
               onChange(e.target.value)
               setLocalValidation(null)
@@ -105,7 +105,7 @@ export function APIKeyInput({
                 : ''
             }`}
           />
-          
+
           {showValidationIcon && (
             <div className="absolute right-10 top-1/2 -translate-y-1/2">
               {localValidation ? (
@@ -129,7 +129,7 @@ export function APIKeyInput({
 
         <Button
           onClick={handleSave}
-          disabled={!value.trim() || isSaving || isValidating || isLoading}
+          disabled={!value || !value.trim() || isSaving || isValidating || isLoading}
           size="default"
         >
           {isSaving ? t('common.loading') : t('common.save')}

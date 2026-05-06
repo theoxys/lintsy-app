@@ -10,43 +10,131 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as HomeRouteImport } from './routes/_home'
+import { Route as HomeIndexRouteImport } from './routes/_home/index'
+import { Route as OnboardingStep4RouteImport } from './routes/onboarding/step-4'
+import { Route as OnboardingStep3RouteImport } from './routes/onboarding/step-3'
+import { Route as OnboardingStep2RouteImport } from './routes/onboarding/step-2'
+import { Route as OnboardingStep1RouteImport } from './routes/onboarding/step-1'
+import { Route as PrOwnerRepoNumberRouteImport } from './routes/pr.$owner.$repo.$number'
 
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/_home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeIndexRoute = HomeIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => HomeRoute,
+} as any)
+const OnboardingStep4Route = OnboardingStep4RouteImport.update({
+  id: '/step-4',
+  path: '/step-4',
+  getParentRoute: () => OnboardingRoute,
+} as any)
+const OnboardingStep3Route = OnboardingStep3RouteImport.update({
+  id: '/step-3',
+  path: '/step-3',
+  getParentRoute: () => OnboardingRoute,
+} as any)
+const OnboardingStep2Route = OnboardingStep2RouteImport.update({
+  id: '/step-2',
+  path: '/step-2',
+  getParentRoute: () => OnboardingRoute,
+} as any)
+const OnboardingStep1Route = OnboardingStep1RouteImport.update({
+  id: '/step-1',
+  path: '/step-1',
+  getParentRoute: () => OnboardingRoute,
+} as any)
+const PrOwnerRepoNumberRoute = PrOwnerRepoNumberRouteImport.update({
+  id: '/pr/$owner/$repo/$number',
+  path: '/pr/$owner/$repo/$number',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/onboarding': typeof OnboardingRouteWithChildren
   '/settings': typeof SettingsRoute
+  '/onboarding/step-1': typeof OnboardingStep1Route
+  '/onboarding/step-2': typeof OnboardingStep2Route
+  '/onboarding/step-3': typeof OnboardingStep3Route
+  '/onboarding/step-4': typeof OnboardingStep4Route
+  '/': typeof HomeIndexRoute
+  '/pr/$owner/$repo/$number': typeof PrOwnerRepoNumberRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/onboarding': typeof OnboardingRouteWithChildren
   '/settings': typeof SettingsRoute
+  '/onboarding/step-1': typeof OnboardingStep1Route
+  '/onboarding/step-2': typeof OnboardingStep2Route
+  '/onboarding/step-3': typeof OnboardingStep3Route
+  '/onboarding/step-4': typeof OnboardingStep4Route
+  '/': typeof HomeIndexRoute
+  '/pr/$owner/$repo/$number': typeof PrOwnerRepoNumberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_home': typeof HomeRouteWithChildren
+  '/onboarding': typeof OnboardingRouteWithChildren
   '/settings': typeof SettingsRoute
+  '/onboarding/step-1': typeof OnboardingStep1Route
+  '/onboarding/step-2': typeof OnboardingStep2Route
+  '/onboarding/step-3': typeof OnboardingStep3Route
+  '/onboarding/step-4': typeof OnboardingStep4Route
+  '/_home/': typeof HomeIndexRoute
+  '/pr/$owner/$repo/$number': typeof PrOwnerRepoNumberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/settings'
+  fullPaths:
+    | '/onboarding'
+    | '/settings'
+    | '/onboarding/step-1'
+    | '/onboarding/step-2'
+    | '/onboarding/step-3'
+    | '/onboarding/step-4'
+    | '/'
+    | '/pr/$owner/$repo/$number'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/settings'
-  id: '__root__' | '/' | '/settings'
+  to:
+    | '/onboarding'
+    | '/settings'
+    | '/onboarding/step-1'
+    | '/onboarding/step-2'
+    | '/onboarding/step-3'
+    | '/onboarding/step-4'
+    | '/'
+    | '/pr/$owner/$repo/$number'
+  id:
+    | '__root__'
+    | '/_home'
+    | '/onboarding'
+    | '/settings'
+    | '/onboarding/step-1'
+    | '/onboarding/step-2'
+    | '/onboarding/step-3'
+    | '/onboarding/step-4'
+    | '/_home/'
+    | '/pr/$owner/$repo/$number'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  HomeRoute: typeof HomeRouteWithChildren
+  OnboardingRoute: typeof OnboardingRouteWithChildren
   SettingsRoute: typeof SettingsRoute
+  PrOwnerRepoNumberRoute: typeof PrOwnerRepoNumberRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,19 +146,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_home': {
+      id: '/_home'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_home/': {
+      id: '/_home/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof HomeIndexRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/onboarding/step-4': {
+      id: '/onboarding/step-4'
+      path: '/step-4'
+      fullPath: '/onboarding/step-4'
+      preLoaderRoute: typeof OnboardingStep4RouteImport
+      parentRoute: typeof OnboardingRoute
+    }
+    '/onboarding/step-3': {
+      id: '/onboarding/step-3'
+      path: '/step-3'
+      fullPath: '/onboarding/step-3'
+      preLoaderRoute: typeof OnboardingStep3RouteImport
+      parentRoute: typeof OnboardingRoute
+    }
+    '/onboarding/step-2': {
+      id: '/onboarding/step-2'
+      path: '/step-2'
+      fullPath: '/onboarding/step-2'
+      preLoaderRoute: typeof OnboardingStep2RouteImport
+      parentRoute: typeof OnboardingRoute
+    }
+    '/onboarding/step-1': {
+      id: '/onboarding/step-1'
+      path: '/step-1'
+      fullPath: '/onboarding/step-1'
+      preLoaderRoute: typeof OnboardingStep1RouteImport
+      parentRoute: typeof OnboardingRoute
+    }
+    '/pr/$owner/$repo/$number': {
+      id: '/pr/$owner/$repo/$number'
+      path: '/pr/$owner/$repo/$number'
+      fullPath: '/pr/$owner/$repo/$number'
+      preLoaderRoute: typeof PrOwnerRepoNumberRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface HomeRouteChildren {
+  HomeIndexRoute: typeof HomeIndexRoute
+}
+
+const HomeRouteChildren: HomeRouteChildren = {
+  HomeIndexRoute: HomeIndexRoute,
+}
+
+const HomeRouteWithChildren = HomeRoute._addFileChildren(HomeRouteChildren)
+
+interface OnboardingRouteChildren {
+  OnboardingStep1Route: typeof OnboardingStep1Route
+  OnboardingStep2Route: typeof OnboardingStep2Route
+  OnboardingStep3Route: typeof OnboardingStep3Route
+  OnboardingStep4Route: typeof OnboardingStep4Route
+}
+
+const OnboardingRouteChildren: OnboardingRouteChildren = {
+  OnboardingStep1Route: OnboardingStep1Route,
+  OnboardingStep2Route: OnboardingStep2Route,
+  OnboardingStep3Route: OnboardingStep3Route,
+  OnboardingStep4Route: OnboardingStep4Route,
+}
+
+const OnboardingRouteWithChildren = OnboardingRoute._addFileChildren(
+  OnboardingRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  HomeRoute: HomeRouteWithChildren,
+  OnboardingRoute: OnboardingRouteWithChildren,
   SettingsRoute: SettingsRoute,
+  PrOwnerRepoNumberRoute: PrOwnerRepoNumberRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

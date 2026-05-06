@@ -1,11 +1,11 @@
-export type ProfileIcon = 
-  | 'palette'       // 🎨 Frontend
-  | 'stack'         // 📚 Backend
-  | 'shield'        // 🛡️ Security
-  | 'lightning'     // ⚡ Performance
-  | 'bug'           // 🐛 Bug Hunter
-  | 'code'          // 💻 Code Quality
-  | 'database'      // 🗄️ Database
+export type ProfileIcon =
+  | 'palette' // 🎨 Frontend
+  | 'stack' // 📚 Backend
+  | 'shield' // 🛡️ Security
+  | 'lightning' // ⚡ Performance
+  | 'bug' // 🐛 Bug Hunter
+  | 'code' // 💻 Code Quality
+  | 'database' // 🗄️ Database
   | 'device-mobile' // 📱 Mobile
 
 export interface ReviewProfile {

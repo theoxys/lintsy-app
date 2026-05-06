@@ -1,17 +1,15 @@
-import { useEffect, useState } from 'react'
-import { 
-  Bug, 
-  Code, 
-  Database, 
-  DeviceMobile, 
-  Lightning, 
-  Palette, 
-  Shield, 
+import {
+  Bug,
+  Code,
+  Database,
+  DeviceMobile,
+  Lightning,
+  Palette,
+  Shield,
   Stack,
-  X
 } from '@phosphor-icons/react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { CreateReviewProfileInput, ProfileIcon, ProfileTemplate, ReviewProfile, UpdateReviewProfileInput } from '@/types/review-profile'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -21,10 +19,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
-import { cn } from '@/lib/utils'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,6 +27,17 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
+import type {
+  CreateReviewProfileInput,
+  ProfileIcon,
+  ProfileTemplate,
+  ReviewProfile,
+  UpdateReviewProfileInput,
+} from '@/types/review-profile'
 
 interface ProfileFormDialogProps {
   open: boolean
@@ -53,17 +58,32 @@ const iconMap: Record<ProfileIcon, React.ElementType> = {
   'device-mobile': DeviceMobile,
 }
 
-const allIcons: Array<ProfileIcon> = ['palette', 'stack', 'shield', 'lightning', 'bug', 'code', 'database', 'device-mobile']
+const allIcons: Array<ProfileIcon> = [
+  'palette',
+  'stack',
+  'shield',
+  'lightning',
+  'bug',
+  'code',
+  'database',
+  'device-mobile',
+]
 
-export function ProfileFormDialog({ open, onOpenChange, profile, templates, onSubmit }: ProfileFormDialogProps) {
+export function ProfileFormDialog({
+  open,
+  onOpenChange,
+  profile,
+  templates,
+  onSubmit,
+}: ProfileFormDialogProps) {
   const { t } = useTranslation()
   const [isSubmitting, setIsSubmitting] = useState(false)
-  
+
   const [name, setName] = useState('')
   const [icon, setIcon] = useState<ProfileIcon>('code')
   const [prompt, setPrompt] = useState('')
   const [tags, setTags] = useState('')
-  
+
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   // Initialize form data when profile or open state changes
@@ -105,7 +125,10 @@ export function ProfileFormDialog({ open, onOpenChange, profile, templates, onSu
 
     // Validate tags
     if (tags.trim()) {
-      const tagArray = tags.split(',').map(t => t.trim()).filter(t => t)
+      const tagArray = tags
+        .split(',')
+        .map((t) => t.trim())
+        .filter((t) => t)
       for (const tag of tagArray) {
         if (tag.length < 2) {
           newErrors.tags = t('settings.profiles.validation.tagMin')
@@ -124,13 +147,16 @@ export function ProfileFormDialog({ open, onOpenChange, profile, templates, onSu
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!validate()) return
 
     setIsSubmitting(true)
     try {
-      const tagArray = tags.trim() 
-        ? tags.split(',').map(t => t.trim()).filter(t => t)
+      const tagArray = tags.trim()
+        ? tags
+            .split(',')
+            .map((t) => t.trim())
+            .filter((t) => t)
         : []
 
       if (profile) {
@@ -196,9 +222,7 @@ export function ProfileFormDialog({ open, onOpenChange, profile, templates, onSu
               </DropdownMenu>
             )}
           </div>
-          <DialogDescription>
-            {t('settings.profiles.subtitle')}
-          </DialogDescription>
+          <DialogDescription>{t('settings.profiles.subtitle')}</DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -237,7 +261,9 @@ export function ProfileFormDialog({ open, onOpenChange, profile, templates, onSu
                     onClick={() => setIcon(iconKey)}
                     className={cn(
                       'p-3 border-2 rounded-md hover:bg-accent transition-colors',
-                      icon === iconKey ? 'border-orange-500 bg-orange-50 dark:bg-orange-950' : 'border-border'
+                      icon === iconKey
+                        ? 'border-orange-500 bg-orange-50 dark:bg-orange-950'
+                        : 'border-border'
                     )}
                   >
                     <IconComponent size={24} weight={icon === iconKey ? 'fill' : 'regular'} />
@@ -289,17 +315,24 @@ export function ProfileFormDialog({ open, onOpenChange, profile, templates, onSu
               placeholder={t('settings.profiles.tagsPlaceholder')}
               className={cn(errors.tags && 'border-red-500')}
             />
-            <p className="text-xs text-muted-foreground">
-              {t('settings.profiles.tagsHelper')}
-            </p>
+            <p className="text-xs text-muted-foreground">{t('settings.profiles.tagsHelper')}</p>
             {errors.tags && <p className="text-red-500 text-xs">{errors.tags}</p>}
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isSubmitting}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+              disabled={isSubmitting}
+            >
               {t('settings.profiles.cancel')}
             </Button>
-            <Button type="submit" disabled={isSubmitting || hasErrors} className="bg-orange-600 hover:bg-orange-700">
+            <Button
+              type="submit"
+              disabled={isSubmitting || hasErrors}
+              className="bg-orange-600 hover:bg-orange-700"
+            >
               {isSubmitting ? t('common.loading') : t('settings.profiles.saveProfile')}
             </Button>
           </DialogFooter>

@@ -1,4 +1,122 @@
 {
+  "home": {
+    "loadPR": "Load PR",
+    "urlPlaceholder": "Paste the PR URL here...",
+    "recentPRs": "Recent PRs to Review",
+    "noPRs": "No pull requests",
+    "noPRsHint": "PRs where you are a reviewer will appear here",
+    "reviewStatus": {
+      "approved": "APPROVED",
+      "changesRequested": "CHANGES REQUESTED",
+      "reviewRequired": "REVIEW REQUIRED",
+      "commented": "COMMENTED"
+    }
+  },
+  "main": {
+    "sidebar": {
+      "title": "Pull Requests",
+      "prsToReview": "PRs to review",
+      "urlPlaceholder": "Paste PR URL...",
+      "refresh": "Refresh",
+      "noPRs": "No pull requests",
+      "noPRsHint": "PRs where you are a reviewer will appear here",
+      "lines": "lines"
+    },
+    "emptyState": {
+      "title": "Select a Pull Request",
+      "description": "Choose a PR from the sidebar or paste a URL to start reviewing",
+      "hint1": "PRs where you are assigned as reviewer appear automatically",
+      "hint2": "You can also paste any PR URL you have access to"
+    },
+    "navbar": {
+      "files": "files",
+      "analyzeWithAI": "Analyze with AI",
+      "analyzing": "Analyzing...",
+      "submitReview": "Submit Review"
+    },
+    "submitReview": {
+      "title": "Submit Review",
+      "description": "Choose how you want to finish this review",
+      "event": {
+        "approve": "Approve",
+        "approveDescription": "Submit feedback and approve merging these changes",
+        "requestChanges": "Request Changes",
+        "requestChangesDescription": "Submit feedback that must be addressed before merging",
+        "comment": "Comment",
+        "commentDescription": "Submit general feedback without explicit approval"
+      },
+      "body": "Review summary (optional)",
+      "bodyPlaceholder": "Leave a comment about this pull request...",
+      "pendingComments": "{{count}} pending comment(s) will be included",
+      "noPendingComments": "No pending comments to include",
+      "cancel": "Cancel",
+      "submit": "Submit Review",
+      "submitting": "Submitting...",
+      "success": "Review submitted successfully!",
+      "error": "Failed to submit review. Please try again."
+    },
+    "prLoaded": "Pull request loaded successfully",
+    "analysisComplete": "AI analysis complete. {{count}} comments generated.",
+    "noCommentsGenerated": "AI analysis complete. No comments were generated.",
+    "errors": {
+      "invalidUrl": "Invalid GitHub URL",
+      "prNotFound": "Pull request not found",
+      "networkError": "Network error. Please check your connection.",
+      "rateLimited": "GitHub API rate limit exceeded. Please try again later.",
+      "unauthorized": "Invalid token or insufficient permissions"
+    }
+  },
+  "errors": {
+    "noLLMProvider": "No LLM provider configured. Please set up an API key in settings.",
+    "noReviewProfile": "No review profile found. Please create one in settings.",
+    "noFilesToAnalyze": "No files with changes to analyze.",
+    "analysisError": "Error analyzing PR: {{error}}"
+  },
+  "sidebar": {
+    "lines": "lines",
+    "reviewStatus": {
+      "approved": "Approved",
+      "changesRequested": "Changes requested",
+      "reviewRequired": "Review required",
+      "commented": "Commented"
+    }
+  },
+  "diff": {
+    "categories": {
+      "bug": "Bug",
+      "suggestion": "Suggestion",
+      "nitpick": "Nitpick",
+      "security": "Security",
+      "performance": "Performance"
+    },
+    "status": {
+      "pending": "Pending",
+      "sent": "Sent",
+      "discarded": "Discarded"
+    },
+    "actions": {
+      "edit": "Edit",
+      "regenerate": "Regenerate",
+      "regenerating": "Regenerating...",
+      "discard": "Discard",
+      "placeComment": "Place Comment",
+      "placing": "Placing...",
+      "save": "Save",
+      "cancel": "Cancel",
+      "undo": "Undo"
+    },
+    "edited": "(edited)",
+    "confirmDiscard": {
+      "title": "Discard comment?",
+      "description": "This comment will be marked as discarded. You can undo this action later."
+    },
+    "commentPlaced": "Comment posted to GitHub",
+    "commentRegenerated": "Comment regenerated",
+    "errors": {
+      "noPatch": "Could not find patch for this file",
+      "placeFailed": "Failed to place comment: {{error}}"
+    }
+  },
   "common": {
     "save": "Save",
     "cancel": "Cancel",
@@ -12,6 +130,14 @@
     "none": "None",
     "success": "Success",
     "error": "Error"
+  },
+  "loading": {
+    "analyzing": "Analyzing code...",
+    "loadingPRs": "Loading pull requests...",
+    "loadingFiles": "Loading files...",
+    "preparingAnalysis": "Preparing analysis...",
+    "processingResults": "Processing results...",
+    "submitting": "Submitting..."
   },
   "settings": {
     "title": "Settings",
@@ -31,6 +157,8 @@
       "show": "Show",
       "hide": "Hide",
       "test": "Test",
+      "keySaved": "{{provider}} key saved successfully!",
+      "keySaveError": "Error saving API key",
       "providers": {
         "claude": "Claude (Anthropic)",
         "openai": "OpenAI (GPT)",
@@ -86,6 +214,46 @@
         "delete": "Are you sure you want to delete this profile?",
         "deleteWarning": "This action cannot be undone."
       }
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Welcome to Lintsy",
+      "subtitle": "Configure your initial preferences",
+      "language": "Language",
+      "theme": "Theme"
+    },
+    "step2": {
+      "title": "Connect your GitHub account",
+      "subtitle": "We need a Personal Access Token to access your PRs",
+      "tokenLabel": "GitHub Personal Access Token",
+      "tokenPlaceholder": "ghp_...",
+      "validate": "Validate",
+      "howToGenerate": "How to generate a token?",
+      "success": "Token validated successfully!",
+      "error": "Invalid token or insufficient permissions"
+    },
+    "step3": {
+      "title": "Configure your AI Providers",
+      "subtitle": "Add at least one API key",
+      "atLeastOne": "At least one provider is required",
+      "defaultProvider": "Default Provider",
+      "selectDefault": "Select the default provider"
+    },
+    "step4": {
+      "title": "Create your first review profile",
+      "subtitle": "Define how the AI should review your PRs",
+      "profileName": "Profile Name",
+      "profileNamePlaceholder": "e.g., General, Security, Performance",
+      "prompt": "Review Instructions",
+      "promptPlaceholder": "Describe how the AI should review code...",
+      "promptHelper": "The more specific, the better the results",
+      "useTemplate": "Use Template"
+    },
+    "buttons": {
+      "back": "Back",
+      "next": "Next",
+      "finish": "Finish Setup"
     }
   },
   "theme": {

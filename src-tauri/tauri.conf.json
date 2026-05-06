@@ -30,9 +30,7 @@
       "capabilities": [
         {
           "identifier": "draggable-window",
-          "windows": [
-            "*"
-          ],
+          "windows": ["*"],
           "permissions": [
             "core:window:allow-start-dragging",
             "core:window:allow-toggle-maximize",
@@ -43,9 +41,7 @@
         },
         {
           "identifier": "sql-access",
-          "windows": [
-            "*"
-          ],
+          "windows": ["*"],
           "permissions": [
             "sql:default",
             "sql:allow-select",

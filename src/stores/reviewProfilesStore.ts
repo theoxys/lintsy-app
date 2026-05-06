@@ -1,13 +1,18 @@
-import { create } from 'zustand'
 import { invoke } from '@tauri-apps/api/core'
-import { ReviewProfile, CreateReviewProfileInput, UpdateReviewProfileInput, ProfileTemplate } from '@/types/review-profile'
+import { create } from 'zustand'
+import type {
+  CreateReviewProfileInput,
+  ProfileTemplate,
+  ReviewProfile,
+  UpdateReviewProfileInput,
+} from '@/types/review-profile'
 
 interface ReviewProfilesStore {
   profiles: ReviewProfile[] | null
   isLoading: boolean
   error: string | null
   templates: ProfileTemplate[] | null
-  
+
   loadProfiles: () => Promise<void>
   createProfile: (input: CreateReviewProfileInput) => Promise<void>
   updateProfile: (id: number, input: UpdateReviewProfileInput) => Promise<void>

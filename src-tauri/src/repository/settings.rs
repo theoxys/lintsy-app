@@ -1,11 +1,14 @@
-use sea_orm::*;
 use ::entity::settings;
+use sea_orm::*;
 
 pub struct SettingsRepository;
 
 impl SettingsRepository {
     /// Find settings by ID
-    pub async fn find_by_id(db: &DatabaseConnection, id: i32) -> Result<Option<settings::Model>, DbErr> {
+    pub async fn find_by_id(
+        db: &DatabaseConnection,
+        id: i32,
+    ) -> Result<Option<settings::Model>, DbErr> {
         settings::Entity::find_by_id(id).one(db).await
     }
 
@@ -21,6 +24,9 @@ impl SettingsRepository {
                     github_pat: NotSet,
                     selected_llm_provider: NotSet,
                     onboarding_completed: Set(0),
+                    github_username: NotSet,
+                    github_avatar_url: NotSet,
+                    github_display_name: NotSet,
                     created_at: NotSet,
                     updated_at: NotSet,
                 };
@@ -30,6 +36,7 @@ impl SettingsRepository {
     }
 
     /// Update settings
+    #[allow(clippy::too_many_arguments)]
     pub async fn update(
         db: &DatabaseConnection,
         id: i32,
@@ -38,6 +45,9 @@ impl SettingsRepository {
         github_pat: Option<Option<String>>,
         selected_llm_provider: Option<Option<String>>,
         onboarding_completed: Option<i32>,
+        github_username: Option<Option<String>>,
+        github_avatar_url: Option<Option<String>>,
+        github_display_name: Option<Option<String>>,
     ) -> Result<settings::Model, DbErr> {
         let model = settings::Entity::find_by_id(id)
             .one(db)
@@ -60,6 +70,15 @@ impl SettingsRepository {
         }
         if let Some(completed) = onboarding_completed {
             active.onboarding_completed = Set(completed);
+        }
+        if let Some(username) = github_username {
+            active.github_username = Set(username);
+        }
+        if let Some(avatar_url) = github_avatar_url {
+            active.github_avatar_url = Set(avatar_url);
+        }
+        if let Some(display_name) = github_display_name {
+            active.github_display_name = Set(display_name);
         }
 
         // Update timestamp

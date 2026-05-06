@@ -1,6 +1,6 @@
+use crate::{repository::SettingsRepository, AppState};
 use serde::{Deserialize, Serialize};
 use tauri::State;
-use crate::{AppState, repository::SettingsRepository};
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Settings {
@@ -10,6 +10,9 @@ pub struct Settings {
     pub github_pat: Option<String>,
     pub selected_llm_provider: Option<String>,
     pub onboarding_completed: bool,
+    pub github_username: Option<String>,
+    pub github_avatar_url: Option<String>,
+    pub github_display_name: Option<String>,
 }
 
 impl From<::entity::settings::Model> for Settings {
@@ -21,6 +24,9 @@ impl From<::entity::settings::Model> for Settings {
             github_pat: model.github_pat,
             selected_llm_provider: model.selected_llm_provider,
             onboarding_completed: model.onboarding_completed != 0,
+            github_username: model.github_username,
+            github_avatar_url: model.github_avatar_url,
+            github_display_name: model.github_display_name,
         }
     }
 }
@@ -32,6 +38,9 @@ pub struct PartialSettings {
     pub github_pat: Option<String>,
     pub selected_llm_provider: Option<String>,
     pub onboarding_completed: Option<bool>,
+    pub github_username: Option<String>,
+    pub github_avatar_url: Option<String>,
+    pub github_display_name: Option<String>,
 }
 
 #[tauri::command]
@@ -39,7 +48,7 @@ pub async fn get_settings(state: State<'_, AppState>) -> Result<Settings, String
     let settings = SettingsRepository::get_or_create_default(&state.db)
         .await
         .map_err(|e| e.to_string())?;
-    
+
     Ok(settings.into())
 }
 
@@ -51,6 +60,9 @@ pub async fn update_settings(
     let github_pat = updates.github_pat.map(Some);
     let selected_llm_provider = updates.selected_llm_provider.map(Some);
     let onboarding_completed = updates.onboarding_completed.map(|b| if b { 1 } else { 0 });
+    let github_username = updates.github_username.map(Some);
+    let github_avatar_url = updates.github_avatar_url.map(Some);
+    let github_display_name = updates.github_display_name.map(Some);
 
     let updated = SettingsRepository::update(
         &state.db,
@@ -60,26 +72,14 @@ pub async fn update_settings(
         github_pat,
         selected_llm_provider,
         onboarding_completed,
+        github_username,
+        github_avatar_url,
+        github_display_name,
     )
     .await
     .map_err(|e| e.to_string())?;
-    
+
     Ok(updated.into())
 }
 
-#[tauri::command]
-pub async fn validate_github_token(token: String) -> Result<bool, String> {
-    // Simple validation - check if token is not empty and has reasonable format
-    // In production, this would make an API call to GitHub to validate
-    if token.trim().is_empty() {
-        return Ok(false);
-    }
-    
-    // GitHub personal access tokens typically start with "ghp_" or "github_pat_"
-    if token.starts_with("ghp_") || token.starts_with("github_pat_") {
-        Ok(true)
-    } else {
-        // Legacy tokens without prefix are also valid
-        Ok(token.len() >= 40)
-    }
-}
+// validate_github_token moved to src/commands/github.rs

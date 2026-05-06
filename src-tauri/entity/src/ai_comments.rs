@@ -13,7 +13,7 @@ pub struct Model {
     pub original_content: String,
     pub category: String,
     pub status: String,
-    pub github_comment_id: Option<i32>,
+    pub github_comment_id: Option<i64>,
     pub created_at: Option<String>,
     pub updated_at: Option<String>,
 }

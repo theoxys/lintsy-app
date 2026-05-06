@@ -1,9 +1,9 @@
 mod commands;
-mod services;
 mod repository;
+mod services;
 
-use sea_orm::{Database, DatabaseConnection};
 use migration::{Migrator, MigratorTrait};
+use sea_orm::{Database, DatabaseConnection};
 use tauri::Manager;
 
 pub struct AppState {
@@ -24,16 +24,26 @@ pub fn run() {
             }
 
             // Get database path
-            let db_path = app
-                .path()
-                .app_data_dir()
-                .unwrap()
-                .join("lintsy.db");
+            // In development, use local file in project root for easier debugging
+            // In production, use app data directory
+            let db_path = if cfg!(debug_assertions) {
+                // current_dir in Tauri points to src-tauri, so go up one level to project root
+                std::env::current_dir()
+                    .unwrap()
+                    .parent()
+                    .unwrap()
+                    .to_path_buf()
+                    .join("lintsy.db")
+            } else {
+                let path = app.path().app_data_dir().unwrap().join("lintsy.db");
 
-            // Ensure directory exists
-            if let Some(parent) = db_path.parent() {
-                std::fs::create_dir_all(parent).unwrap();
-            }
+                // Ensure directory exists (only needed for production path)
+                if let Some(parent) = path.parent() {
+                    std::fs::create_dir_all(parent).unwrap();
+                }
+
+                path
+            };
 
             let db_url = format!("sqlite:{}?mode=rwc", db_path.display());
 
@@ -67,7 +77,16 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            commands::database::validate_github_token,
+            commands::github::validate_github_token,
+            commands::github::fetch_github_user,
+            commands::github::parse_github_pr_url,
+            commands::github::fetch_pr_details,
+            commands::github::fetch_user_review_requests,
+            commands::github::fetch_pr_files,
+            commands::github::fetch_pr_comments,
+            commands::github::create_pr_review_comment,
+            commands::github::submit_pr_review,
+            commands::github::check_repo_permissions,
             commands::database::get_settings,
             commands::database::update_settings,
             commands::llm::get_llm_keys,
@@ -75,6 +94,7 @@ pub fn run() {
             commands::llm::delete_llm_key,
             commands::llm::get_configured_providers,
             commands::llm::validate_api_key_format,
+            commands::llm::analyze_pr_with_llm,
             commands::review_profiles::get_review_profiles,
             commands::review_profiles::get_review_profile,
             commands::review_profiles::get_default_review_profile,
@@ -83,6 +103,12 @@ pub fn run() {
             commands::review_profiles::delete_review_profile,
             commands::review_profiles::set_default_review_profile,
             commands::review_profiles::get_profile_templates,
+            commands::ai_comments::get_ai_comments,
+            commands::ai_comments::save_ai_comments,
+            commands::ai_comments::update_ai_comment_content,
+            commands::ai_comments::update_ai_comment_status,
+            commands::ai_comments::delete_ai_comment,
+            commands::ai_comments::delete_ai_comments_by_pr,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

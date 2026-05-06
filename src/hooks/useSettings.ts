@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type {Settings} from '@/lib/tauri';
-import {  getSettings, saveSettings } from '@/lib/tauri'
+import type { Settings } from '@/lib/tauri'
+import { getSettings, saveSettings } from '@/lib/tauri'
 
 export function useSettings() {
   return useQuery({
@@ -11,7 +11,7 @@ export function useSettings() {
 
 export function useSaveSettings() {
   const queryClient = useQueryClient()
-  
+
   return useMutation({
     mutationFn: (settings: Settings) => saveSettings(settings),
     onSuccess: () => {
